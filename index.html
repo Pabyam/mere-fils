@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mere&Fils | Traiteur & Organisation d'événements - Cameroun</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFDF5;
+            color: #1E2F2A;
+            scroll-behavior: smooth;
+        }
+        /* Emerald & Gold color palette */
+        :root {
+            --primary: #2C9A6E;
+            --primary-dark: #1F6E4A;
+            --secondary: #D4AF37;
+            --secondary-light: #F8F0D5;
+            --light-bg: #F6FBF8;
+            --dark-text: #1A2C26;
+            --gray-soft: #EAF5EF;
+            --shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+        section {
+            padding: 80px 0;
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            color: var(--primary);
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-header h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -10px rgba(44,154,110,0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        header {
+            background: rgba(255, 253, 248, 0.96);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            text-decoration: none;
+        }
+        .logo:hover {
+            opacity: 0.85;
+        }
+        .logo img {
+            height: 55px;
+            width: auto;
+            max-width: 180px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+            margin-left: 20px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: 1px solid #ddd;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .burger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        .hero {
+            background: linear-gradient(105deg, #F1F9F4 0%, #E9F3ED 100%);
+            border-radius: 0 0 50px 50px;
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-badge {
+            background: var(--secondary-light);
+            color: var(--primary);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 {
+            font-size: 3.4rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #3A5A4E;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .stat span:first-child {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .hero-image {
+            flex: 1;
+            background: #DCE9E2;
+            border-radius: 30px;
+            padding: 20px;
+            text-align: center;
+        }
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            object-fit: cover;
+            width: 100%;
+            height: auto;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .service-card {
+            background: white;
+            padding: 32px 24px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--secondary);
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .gallery-item {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            background: white;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.03);
+        }
+        .gallery-caption {
+            padding: 14px;
+            text-align: center;
+            font-weight: 600;
+            background: white;
+            color: var(--primary);
+        }
+        .show-more-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        /* Testimonial slider */
+        .testimonial-slider {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 32px;
+            box-shadow: var(--shadow);
+            background: white;
+        }
+        .slider-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .testimonial-slide {
+            flex: 0 0 100%;
+            text-align: center;
+            padding: 30px;
+        }
+        .testimonial-slide img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 24px;
+            margin-bottom: 16px;
+            background: #f9f9f9;
+        }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(44, 154, 110, 0.8);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.2s;
+            z-index: 2;
+        }
+        .slider-btn:hover {
+            background: var(--primary);
+        }
+        .prev {
+            left: 10px;
+        }
+        .next {
+            right: 10px;
+        }
+        .dots {
+            text-align: center;
+            padding: 15px 0 10px;
+        }
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .dot.active {
+            background: var(--primary);
+        }
+        .about-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        .about-text {
+            width: 100%;
+        }
+        .director-image-wrapper {
+            text-align: center;
+            background: #d4e2da;
+            border-radius: 32px;
+            padding: 20px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        .director-image-wrapper img {
+            border-radius: 28px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .director-quote {
+            background: var(--gray-soft);
+            padding: 30px;
+            border-radius: 30px;
+            border-left: 6px solid var(--secondary);
+            margin-top: 20px;
+        }
+        .director-quote i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-right: 12px;
+        }
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+        .contact-info {
+            flex: 1;
+            min-width: 280px;
+        }
+        .contact-info i {
+            width: 40px;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+        .contact-details {
+            margin: 30px 0;
+        }
+        .contact-details p {
+            margin: 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        footer {
+            background: #1F2E28;
+            color: #CFDDD6;
+            padding: 40px 0;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            section {
+                padding: 60px 0;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .hero-grid {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .hero-stats {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .hero-image {
+                width: 100%;
+            }
+            .services-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .director-image-wrapper {
+                max-width: 100%;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px 0;
+                background: rgba(255,253,248,0.98);
+                backdrop-filter: blur(12px);
+                border-radius: 28px;
+                margin-top: 12px;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .burger {
+                display: block;
+            }
+            .lang-switch {
+                margin-left: auto;
+                margin-right: 20px;
+            }
+            .testimonial-slider {
+                max-width: 100%;
+            }
+            .testimonial-slide img {
+                max-height: 300px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .stat span:first-child {
+                font-size: 1.5rem;
+            }
+            .btn {
+                padding: 10px 20px;
+            }
+        }
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: 998;
+            display: none;
+        }
+        .menu-overlay.active {
+            display: block;
+        }
+        header {
+            z-index: 1001;
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #25D366;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 99;
+            transition: 0.2s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+            background: #128C7E;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <a href="#accueil" class="logo" id="logoHomeLink">
+                <img src="image/logo.jpg" alt="Mere&Fils Logo" onerror="this.src='https://via.placeholder.com/150x60?text=Mere&Fils'">
+            </a>
+            <div class="burger" id="burgerMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil" data-i18n="nav_home">Accueil</a></li>
+                <li><a href="#services" data-i18n="nav_services">Services</a></li>
+                <li><a href="#galerie" data-i18n="nav_gallery">Galerie</a></li>
+                <li><a href="#temoignages" data-i18n="nav_testimonials">Témoignages</a></li>
+                <li><a href="#apropos" data-i18n="nav_about">À propos</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="fr">FR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </ul>
+        </div>
+    </div>
+</header>
+<div id="menuOverlay" class="menu-overlay"></div>
+
+<main>
+    <section id="accueil" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge" data-i18n="hero_badge">Depuis 2015 - Passion & Excellence</div>
+                <h1 data-i18n="hero_title">L'art de célébrer<br> vos moments précieux</h1>
+                <p data-i18n="hero_desc">Mere&Fils, traiteur événementiel au Cameroun : mariages, anniversaires, réceptions, location de matériel. Une équipe passionnée pour des souvenirs inoubliables.</p>
+                <a href="#contact" class="btn" data-i18n="hero_btn">Demandez un devis →</a>
+                <div class="hero-stats">
+                    <div class="stat"><span>300+</span> <span data-i18n="stat_events">Événements</span></div>
+                    <div class="stat"><span>2015</span> <span data-i18n="stat_year">Années d'excellence</span></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="image/group.jpg" alt="Équipe Mere&Fils" onerror="this.onerror=null; this.src='https://picsum.photos/id/104/500/400';">
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="services_title">Nos Prestations</h2>
+                <p data-i18n="services_sub">Traiteur, organisation complète et location de matériel</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card"><i class="fas fa-ring"></i><h3 data-i18n="serv1_title">Mariages & Cérémonies</h3><p data-i18n="serv1_desc">Organisation sur mesure, repas raffinés, décoration et coordination.</p></div>
+                <div class="service-card"><i class="fas fa-birthday-cake"></i><h3 data-i18n="serv2_title">Anniversaires & Fêtes</h3><p data-i18n="serv2_desc">Buffets créatifs, animations et service personnalisé.</p></div>
+                <div class="service-card"><i class="fas fa-umbrella-beach"></i><h3 data-i18n="serv3_title">Location de matériel</h3><p data-i18n="serv3_desc">Tentes, chaises, tables, nappes, vaisselle, barnums — tout le nécessaire.</p></div>
+                <div class="service-card"><i class="fas fa-hand-holding-heart"></i><h3 data-i18n="serv4_title">Deuil & Funérailles</h3><p data-i18n="serv4_desc">Accompagnement discret et traiteur pour cérémonies de deuil, buffets réconfortants.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery: 4 initial images, then +4 on show more -->
+    <section id="galerie" style="background: #F6FBF8;">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="gallery_title">Souvenirs en images</h2>
+                <p data-i18n="gallery_sub">Mariage en plein air · Mariage en salle · Mariage traditionnel · Deuil et funérailles · Anniversaires</p>
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+            <div class="show-more-container" id="showMoreContainer">
+                <button id="showMoreBtn" class="btn btn-outline" data-i18n="show_more">Voir plus de photos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials as image slider (5 images) -->
+    <section id="temoignages">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="testi_title">Ils nous ont fait confiance</h2>
+                <p data-i18n="testi_sub">Avis de nos clients en images</p>
+            </div>
+            <div class="testimonial-slider">
+                <button class="slider-btn prev" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+                <div class="slider-container" id="sliderContainer">
+                    <!-- Slides will be injected via JS -->
+                </div>
+                <button class="slider-btn next" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+                <div class="dots" id="dotsContainer"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About section: text -> director image -> quote -->
+    <section id="apropos">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-text">
+                    <h2 data-i18n="about_title">À propos de nous</h2>
+                    <p data-i18n="about_p1">Fondée en 2015, Mere&Fils est une entreprise familiale camerounaise spécialisée dans la restauration événementielle, l'organisation de cérémonies et la location de matériel. Notre philosophie : offrir une expérience sensorielle unique, alliant saveurs authentiques et élégance.</p>
+                </div>
+                <div class="director-image-wrapper">
+                    <img src="image/directrice.jpg" alt="Directrice Mere&Fils">
+                    <p style="margin-top:12px;"><i class="fas fa-heart" style="color:var(--primary);"></i> <span data-i18n="director_tagline">La passion du service à l'état pur</span></p>
+                </div>
+                <div class="director-quote">
+                    <i class="fas fa-quote-left"></i>
+                    <p id="directorMsg" data-i18n="director_text">"Chaque événement est une histoire d'amour, de joie ou de partage. Mon objectif est de transformer vos rêves en réalité avec dévotion, sourire et créativité. Chez Mere&Fils, vous êtes plus qu'un client : vous êtes la famille." — <strong>Mme Nicole, Directrice</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background:#F9F8F0;">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="contact_title">Contactez-nous</h2>
+                <p data-i18n="contact_sub">Un projet ? Parlons-en autour d’un café !</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i> <span data-i18n="address">Bafoussam - Cameroun</span></p>
+                        <p><i class="fas fa-phone-alt"></i> <span data-i18n="phone_main">+237 695 152 477 / +237 678 23 68 63</span></p>
+                        <p><i class="fab fa-facebook"></i> <a href="https://www.facebook.com/mereetfilsservicetraiteur" target="_blank" style="color:var(--primary);">facebook.com/mereetfilsservicetraiteur</a></p>
+                    </div>
+                    <a href="https://wa.me/237678236863?text=Bonjour%20Mere%20et%20Fils" class="btn" target="_blank"><i class="fab fa-whatsapp"></i> <span data-i18n="whatsapp_btn">WhatsApp direct</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 Mere&Fils Service Traiteur | <span data-i18n="footer_rights">Tous droits réservés - Fierté camerounaise</span></p>
+        <p style="margin-top:10px; font-size:0.8rem;"><i class="fas fa-heart" style="color:#D4AF37;"></i> Location de tentes, chaises, tables & organisation de cérémonies</p>
+    </div>
+</footer>
+<a href="https://wa.me/237678236863" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+    // Translations (only key texts updated)
+    const translations = {
+        fr: {
+            nav_home: "Accueil", nav_services: "Services", nav_gallery: "Galerie", nav_testimonials: "Témoignages", nav_about: "À propos", nav_contact: "Contact",
+            hero_badge: "Depuis 2015 - Passion & Excellence", hero_title: "L'art de célébrer<br> vos moments précieux", hero_desc: "Mere&Fils, traiteur événementiel au Cameroun : mariages, anniversaires, réceptions, location de matériel. Une équipe passionnée pour des souvenirs inoubliables.", hero_btn: "Demandez un devis →",
+            stat_events: "Événements", stat_year: "Années d'excellence",
+            services_title: "Nos Prestations", services_sub: "Traiteur, organisation complète et location de matériel",
+            serv1_title: "Mariages & Cérémonies", serv1_desc: "Organisation sur mesure, repas raffinés, décoration et coordination.",
+            serv2_title: "Anniversaires & Fêtes", serv2_desc: "Buffets créatifs, animations et service personnalisé.",
+            serv3_title: "Location de matériel", serv3_desc: "Tentes, chaises, tables, nappes, vaisselle, barnums — tout le nécessaire.",
+            serv4_title: "Deuil & Funérailles", serv4_desc: "Accompagnement discret et traiteur pour cérémonies de deuil, buffets réconfortants.",
+            gallery_title: "Souvenirs en images", gallery_sub: "Mariage en plein air · Mariage en salle · Mariage traditionnel · Deuil et funérailles · Anniversaires",
+            testi_title: "Ils nous ont fait confiance", testi_sub: "Avis de nos clients en images",
+            about_title: "À propos de nous", about_p1: "Fondée en 2015, Mere&Fils est une entreprise familiale camerounaise spécialisée dans la restauration événementielle, l'organisation de cérémonies et la location de matériel. Notre philosophie : offrir une expérience sensorielle unique, alliant saveurs authentiques et élégance.",
+            director_text: "\"Chaque événement est une histoire d'amour, de joie ou de partage. Mon objectif est de transformer vos rêves en réalité avec dévotion, sourire et créativité. Chez Mere&Fils, vous êtes plus qu'un client : vous êtes la famille.\" — Mme Nicole, Directrice",
+            director_tagline: "La passion du service à l'état pur",
+            contact_title: "Contactez-nous", contact_sub: "Un projet ? Parlons-en autour d’un café !", address: "Bafoussam - Cameroun", phone_main: "+237 695 152 477 / +237 678 23 68 63", whatsapp_btn: "WhatsApp direct", footer_rights: "Tous droits réservés - Fierté camerounaise",
+            show_more: "Voir plus de photos"
+        },
+        en: {
+            nav_home: "Home", nav_services: "Services", nav_gallery: "Gallery", nav_testimonials: "Testimonials", nav_about: "About", nav_contact: "Contact",
+            hero_badge: "Since 2015 - Passion & Excellence", hero_title: "The art of celebrating<br> your precious moments", hero_desc: "Mere&Fils, event caterer in Cameroon: weddings, birthdays, receptions, equipment rental. A passionate team for unforgettable memories.", hero_btn: "Request a quote →",
+            stat_events: "Events", stat_year: "Years of excellence",
+            services_title: "Our Services", services_sub: "Catering, full organization & equipment rental",
+            serv1_title: "Weddings & Ceremonies", serv1_desc: "Tailor-made organization, fine dining, decoration and coordination.",
+            serv2_title: "Birthdays & Parties", serv2_desc: "Creative buffets, entertainment and personalized service.",
+            serv3_title: "Equipment Rental", serv3_desc: "Tents, chairs, tables, tablecloths, cutlery, marquees — everything you need.",
+            serv4_title: "Mourning & Funerals", serv4_desc: "Discreet support and caterer for funeral ceremonies, comforting buffets.",
+            gallery_title: "Memories in pictures", gallery_sub: "Outdoor wedding · Indoor wedding · Traditional wedding · Mourning & funerals · Birthdays",
+            testi_title: "They trust us", testi_sub: "Client reviews in pictures",
+            about_title: "About us", about_p1: "Founded in 2015, Mere&Fils is a Cameroonian family business specializing in event catering, ceremony organization and equipment rental. Our philosophy: offer a unique sensory experience combining authentic flavors and elegance.",
+            director_text: "\"Every event is a story of love, joy or sharing. My goal is to turn your dreams into reality with devotion, a smile and creativity. At Mere&Fils, you are more than a client: you are family.\" — Mrs. Nicole, Director",
+            director_tagline: "The passion of pure service",
+            contact_title: "Contact us", contact_sub: "A project? Let's talk over coffee!", address: "Bafoussam - Cameroon", phone_main: "+237 695 152 477 / +237 678 23 68 63", whatsapp_btn: "WhatsApp direct", footer_rights: "All rights reserved - Cameroonian pride",
+            show_more: "Show more photos"
+        }
+    };
+
+    let currentLang = 'fr';
+
+    function applyLanguage(lang) {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang][key]) el.innerHTML = translations[lang][key];
+        });
+        const directorEl = document.querySelector('#directorMsg');
+        if (directorEl && translations[lang].director_text) directorEl.innerHTML = translations[lang].director_text;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if (btn.getAttribute('data-lang') === lang) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        currentLang = lang;
+    }
+
+    // Gallery: 4 initial images, then +4 on show more
+    const initialGallery = [
+        { img: "image/event_2.jpg", captionKey_fr: "Mariage en plein air", captionKey_en: "Outdoor wedding" },
+        { img: "image/event_1.jpg", captionKey_fr: "Mariage en salle", captionKey_en: "Indoor wedding" },
+        { img: "image/event_4.jpg", captionKey_fr: "Mariage traditionnel", captionKey_en: "Traditional wedding" },
+        { img: "image/deuil_1.jpg", captionKey_fr: "Deuil et funérailles", captionKey_en: "Mourning & funerals" }
+    ];
+    const extraGallery = [
+        { img: "image/mariage_food.jpg", captionKey_fr: "Mariage", captionKey_en: "Wedding" },
+        { img: "image/mariee_0.jpg", captionKey_fr: "La Mariée", captionKey_en: "The Bride" },
+        { img: "image/mariee_1.jpg", captionKey_fr: "La Mariée", captionKey_en: "The Bride" },
+        { img: "image/event_3.jpg", captionKey_fr: "Deuil et funérailles", captionKey_en: "Mourning & funerals" },
+        { img: "image/group_1.jpg", captionKey_fr: "Notre Equipe", captionKey_en: "Our Team" }
+    ];
+    let allGalleryItems = [...initialGallery];
+    let showingExtra = false;
+
+    function renderGallery(lang, showAll = false) {
+        const container = document.getElementById('galleryGrid');
+        if (!container) return;
+        const itemsToShow = showAll ? allGalleryItems : initialGallery;
+        container.innerHTML = '';
+        itemsToShow.forEach(item => {
+            const caption = lang === 'fr' ? item.captionKey_fr : item.captionKey_en;
+            const div = document.createElement('div');
+            div.className = 'gallery-item';
+            div.innerHTML = `<img src="${item.img}" alt="${caption}" loading="lazy" onerror="this.onerror=null; this.src='https://picsum.photos/400/300?random=${Math.random()}'"><div class="gallery-caption">${caption}</div>`;
+            container.appendChild(div);
+        });
+        const btn = document.getElementById('showMoreBtn');
+        if (btn) {
+            if (showAll) {
+                btn.style.display = 'none';
+            } else {
+                btn.style.display = 'inline-block';
+                btn.innerText = translations[lang].show_more;
+            }
+        }
+    }
+
+    function handleShowMore() {
+        if (!showingExtra) {
+            allGalleryItems = [...initialGallery, ...extraGallery];
+            showingExtra = true;
+            renderGallery(currentLang, true);
+        }
+    }
+
+    // Testimonial slider with 5 images (avis_0.jpg to avis_4.jpg)
+    const testimonialImages = [
+        "image/avis_0.jpg",
+        "image/avis_1.jpg",
+        "image/avis_2.jpg",
+        "image/avis_3.jpg",
+        "image/avis_4.jpg"
+    ];
+    let currentSlide = 0;
+    let slideInterval;
+
+    function buildSlider() {
+        const container = document.getElementById('sliderContainer');
+        const dotsContainer = document.getElementById('dotsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        testimonialImages.forEach((imgSrc, idx) => {
+            const slide = document.createElement('div');
+            slide.className = 'testimonial-slide';
+            slide.innerHTML = `<img src="${imgSrc}" alt="Avis client ${idx+1}" onerror="this.src='https://via.placeholder.com/600x400?text=Image+non+trouvée'">`;
+            container.appendChild(slide);
+        });
+        dotsContainer.innerHTML = '';
+        testimonialImages.forEach((_, idx) => {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            if (idx === currentSlide) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(idx));
+            dotsContainer.appendChild(dot);
+        });
+        updateSliderPosition();
+    }
+
+    function updateSliderPosition() {
+        const container = document.getElementById('sliderContainer');
+        if (container) {
+            container.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+        const dots = document.querySelectorAll('.dot');
+        dots.forEach((dot, idx) => {
+            if (idx === currentSlide) dot.classList.add('active');
+            else dot.classList.remove('active');
+        });
+    }
+
+    function goToSlide(index) {
+        currentSlide = (index + testimonialImages.length) % testimonialImages.length;
+        updateSliderPosition();
+        resetAutoSlide();
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+    function resetAutoSlide() {
+        if (slideInterval) clearInterval(slideInterval);
+        slideInterval = setInterval(() => { nextSlide(); }, 5000);
+    }
+
+    // Mobile menu logic
+    const burger = document.getElementById('burgerMenu');
+    const navLinksEl = document.getElementById('navLinks');
+    const menuOverlay = document.getElementById('menuOverlay');
+    function closeMobileMenu() { if (navLinksEl.classList.contains('active')) { navLinksEl.classList.remove('active'); menuOverlay.classList.remove('active'); } }
+    function openMobileMenu() { navLinksEl.classList.add('active'); menuOverlay.classList.add('active'); }
+    if (burger) burger.addEventListener('click', (e) => { e.stopPropagation(); navLinksEl.classList.contains('active') ? closeMobileMenu() : openMobileMenu(); });
+    if (menuOverlay) menuOverlay.addEventListener('click', closeMobileMenu);
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => closeMobileMenu()));
+    document.addEventListener('click', function(event) {
+        const isInsideNav = navLinksEl.contains(event.target);
+        const isBurger = burger && burger.contains(event.target);
+        if (!isInsideNav && !isBurger && navLinksEl.classList.contains('active')) closeMobileMenu();
+    });
+    const logoLink = document.getElementById('logoHomeLink');
+    if (logoLink) logoLink.addEventListener('click', (e) => { e.preventDefault(); document.querySelector('#accueil').scrollIntoView({ behavior: 'smooth' }); closeMobileMenu(); });
+
+    // Event listeners for slider buttons
+    document.getElementById('prevSlide')?.addEventListener('click', prevSlide);
+    document.getElementById('nextSlide')?.addEventListener('click', nextSlide);
+    document.getElementById('showMoreBtn')?.addEventListener('click', handleShowMore);
+
+    // Language switcher
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        if (lang) { applyLanguage(lang); renderGallery(lang, showingExtra); }
+    }));
+
+    function init() {
+        renderGallery('fr', false);
+        applyLanguage('fr');
+        buildSlider();
+        resetAutoSlide();
+    }
+    init();
+</script>
+</body>
+</html>
